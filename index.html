@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Time Calculator — Date Difference, Add Time, Time Converter</title>
+
+    <meta name="description" content="Time Calculator is a simple tool to calculate date difference, add or subtract time, and convert seconds, minutes, hours, days, weeks, months and years.">
+
+    <meta name="keywords" content="time calculator, date calculator, date difference calculator, time converter, add time, subtract time, калькулятор времени, разница между датами, калькулятор дат">
+
+    <meta name="author" content="Saduyev Daniyal">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="time_travel.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <div class="title">
+        <img src="time_travel.png" alt="Time Calculator app icon">
+        <h1>Time Calculator</h1>
+    </div>
+
+    <p class="seo-text">
+        Time Calculator helps you calculate the difference between dates, add or subtract time,
+        and convert seconds, minutes, hours, days, weeks, months and years.
+    </p>
+
+    
+
+    <div class="card">
+        <h2>Current time</h2>
+        <p id="currentTime"></p>
+    </div>
+
+    <div class="tabs">
+        <button onclick="showTab('difference')">Difference from date</button>
+        <button onclick="showTab('calculator')">Add / subtract</button>
+        <button onclick="showTab('converter')">Converter</button>
+    </div>
+
+    <!-- DIFFERENCE FROM DATE -->
+    <div id="difference" class="tab-content active">
+        <h2>Difference from date</h2>
+
+        <label>Year</label>
+        <input id="diffYear" type="number" placeholder="2026">
+
+        <label>Month</label>
+        <select id="diffMonth">
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+        </select>
+
+        <label>Day</label>
+        <input id="diffDay" type="number" placeholder="15">
+
+        <label>Hour</label>
+        <input id="diffHour" type="number" placeholder="0">
+
+        <label>Minute</label>
+        <input id="diffMinute" type="number" placeholder="0">
+
+        <label>Second</label>
+        <input id="diffSecond" type="number" placeholder="0">
+
+        <h3>Show difference in:</h3>
+
+        <div class="checkboxes">
+            <label><input type="checkbox" id="diffSeconds"> Seconds</label>
+            <label><input type="checkbox" id="diffMinutes"> Minutes</label>
+            <label><input type="checkbox" id="diffHours"> Hours</label>
+            <label><input type="checkbox" id="diffDays"> Days</label>
+            <label><input type="checkbox" id="diffWeeks"> Weeks</label>
+            <label><input type="checkbox" id="diffMonths"> Months</label>
+            <label><input type="checkbox" id="diffYears"> Years</label>
+        </div>
+
+        <p class="note">
+            Months and years in difference mode are approximate:
+            1 month = 30 days, 1 year = 365 days.
+        </p>
+
+        <button onclick="calculateDifference()">Calculate difference</button>
+
+        <div class="result-box">
+            <h3>Result</h3>
+            <p id="differenceResult"></p>
+        </div>
+    </div>
+
+    <!-- ADD / SUBTRACT TIME -->
+    <div id="calculator" class="tab-content">
+        <h2>Add or subtract time</h2>
+
+        <label>Seconds</label>
+        <input id="calcSeconds" type="number" placeholder="0">
+
+        <label>Minutes</label>
+        <input id="calcMinutes" type="number" placeholder="0">
+
+        <label>Hours</label>
+        <input id="calcHours" type="number" placeholder="0">
+
+        <label>Days</label>
+        <input id="calcDays" type="number" placeholder="0">
+
+        <label>Weeks</label>
+        <input id="calcWeeks" type="number" placeholder="0">
+
+        <label>Months</label>
+        <input id="calcMonths" type="number" placeholder="0">
+
+        <label>Years</label>
+        <input id="calcYears" type="number" placeholder="0">
+
+        <label>Direction</label>
+        <select id="calcDirection">
+            <option value="plus">Plus</option>
+            <option value="minus">Minus</option>
+        </select>
+
+        <button onclick="calculateTime()">Calculate time</button>
+
+        <div class="result-box">
+            <h3>Result</h3>
+            <p id="calculatorResult"></p>
+        </div>
+    </div>
+
+    <!-- CONVERTER -->
+    <div id="converter" class="tab-content">
+        <h2>Time converter</h2>
+
+        <p class="note">
+            This converter is approximate.
+            1 month = 30 days, 1 year = 365 days.
+        </p>
+
+        <label>Seconds</label>
+        <input id="convSeconds" type="number" placeholder="0">
+
+        <label>Minutes</label>
+        <input id="convMinutes" type="number" placeholder="0">
+
+        <label>Hours</label>
+        <input id="convHours" type="number" placeholder="0">
+
+        <label>Days</label>
+        <input id="convDays" type="number" placeholder="0">
+
+        <label>Weeks</label>
+        <input id="convWeeks" type="number" placeholder="0">
+
+        <label>Months</label>
+        <input id="convMonths" type="number" placeholder="0">
+
+        <label>Years</label>
+        <input id="convYears" type="number" placeholder="0">
+
+        <h3>Convert to:</h3>
+
+        <div class="checkboxes">
+            <label><input type="checkbox" id="convOutSeconds"> Seconds</label>
+            <label><input type="checkbox" id="convOutMinutes"> Minutes</label>
+            <label><input type="checkbox" id="convOutHours"> Hours</label>
+            <label><input type="checkbox" id="convOutDays"> Days</label>
+            <label><input type="checkbox" id="convOutWeeks"> Weeks</label>
+            <label><input type="checkbox" id="convOutMonths"> Months</label>
+            <label><input type="checkbox" id="convOutYears"> Years</label>
+        </div>
+
+        <button onclick="convertTime()">Convert</button>
+
+        <div class="result-box">
+            <h3>Result</h3>
+            <p id="converterResult"></p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        © 2026 Saduyev Daniyal. Time Calculator.
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
